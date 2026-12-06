@@ -43,6 +43,11 @@ def main() -> None:
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
+    # Read the file back and compare: a silent partial write would hand
+    # the judge a truncated call, so fail loudly instead of trusting it.
+    with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
+        written = f.read()
+    assert written == text, "read-back mismatch: entry.txt differs from ENTRY"
     print(f"Wrote {len(text)} chars to {OUTPUT_PATH}")
 
 
